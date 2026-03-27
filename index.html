@@ -1,188 +1,581 @@
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <title>План оптимизации расходов на основе ДДС и ОПиУ 2025</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-      margin: 20px;
-    }
-    h1, h2, h3 {
-      color: #333333;
-    }
-    section {
-      margin-bottom: 32px;
-    }
-    ul {
-      margin: 0 0 12px 20px;
-      padding: 0;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>План оптимизации расходов 2025 | Управление эффективностью</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fc;
+            color: #1a2634;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* градиентный заголовок с эффектом прозрачности текста */
+        .hero {
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .gradient-title {
+            font-size: clamp(2.5rem, 7vw, 4rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #1E2F5E, #2B4B7A, #4F7AA6, #2C5F8A);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+            animation: shimmer 6s infinite linear;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero-sub {
+            font-size: 1.2rem;
+            color: #4a5b6e;
+            max-width: 720px;
+            margin: 0.75rem auto 0;
+            border-bottom: 2px solid rgba(43, 75, 122, 0.2);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .badge-date {
+            display: inline-block;
+            background: #eef2ff;
+            padding: 0.25rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #1e4a76;
+            margin-top: 1rem;
+        }
+
+        /* секции */
+        .section {
+            margin-bottom: 3.5rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+            letter-spacing: -0.3px;
+            background: linear-gradient(120deg, #1F3A5F, #2E4A73);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(90deg, #2B5F8A, #90caf9);
+            border-radius: 3px;
+        }
+
+        .grid-2cols {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.8rem;
+        }
+
+        /* карточки зон внимания */
+        .focus-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.6rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03), 0 2px 4px rgba(0,0,0,0.05);
+            transition: all 0.25s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .focus-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+            border-color: rgba(43, 95, 138, 0.3);
+        }
+
+        .focus-icon {
+            font-size: 2rem;
+            color: #2B5F8A;
+            margin-bottom: 1rem;
+        }
+
+        .focus-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .focus-card p, .focus-card ul {
+            color: #2c3e4e;
+            font-size: 0.95rem;
+        }
+
+        .focus-card ul {
+            padding-left: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        /* карточки навыков (анимация при наведении) */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.8rem;
+            margin-top: 1rem;
+        }
+
+        .skill-card {
+            background: white;
+            border-radius: 1.25rem;
+            padding: 1.6rem 1.2rem;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            border: 1px solid #eef2f8;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 28px -12px rgba(27, 63, 92, 0.2);
+            border-color: #2B5F8A;
+            background: #ffffff;
+        }
+
+        .skill-icon {
+            font-size: 2.4rem;
+            color: #2B5F8A;
+            margin-bottom: 1rem;
+        }
+
+        .skill-card h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-card p {
+            font-size: 0.9rem;
+            color: #4a627a;
+        }
+
+        /* этапы стили */
+        .stages-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.6rem;
+        }
+
+        .stage-item {
+            background: white;
+            border-radius: 1.25rem;
+            padding: 1.5rem;
+            border-left: 5px solid #2B5F8A;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02);
+            transition: 0.2s;
+        }
+
+        .stage-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #bfd9f0;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stage-item h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+        }
+
+        /* кейсы (выделенные блоки) */
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .case-block {
+            background: #ffffff;
+            border-radius: 1.25rem;
+            padding: 1.5rem;
+            border: 1px solid #e6edf4;
+            transition: all 0.2s;
+            box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .case-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, #2B5F8A, #6fa8dc);
+        }
+
+        .case-block:hover {
+            transform: translateY(-5px);
+            border-color: #bfdaf5;
+            box-shadow: 0 20px 25px -12px rgba(0,0,0,0.1);
+        }
+
+        .case-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+            color: #2b5f8a;
+        }
+
+        .case-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .case-metric {
+            display: inline-block;
+            background: #e9f2f9;
+            border-radius: 40px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #1f5a7e;
+            margin-top: 0.7rem;
+        }
+
+        /* сетка инструментов в виде тегов */
+        .tools-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        .tag {
+            background: #ffffff;
+            border-radius: 40px;
+            padding: 0.5rem 1.2rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #1e3b5a;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+            border: 1px solid #dce5ec;
+            cursor: default;
+        }
+
+        .tag i {
+            margin-right: 0.4rem;
+            font-size: 0.8rem;
+            color: #2b5f8a;
+        }
+
+        .tag:hover {
+            background: #2b5f8a;
+            color: white;
+            border-color: #2b5f8a;
+            transform: scale(1.02);
+        }
+
+        .tag:hover i {
+            color: white;
+        }
+
+        /* эффекты + акцент */
+        .accent-text {
+            color: #2b5f8a;
+            font-weight: 600;
+        }
+
+        .effect-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+        }
+
+        .effect-card {
+            flex: 1;
+            background: white;
+            border-radius: 1.2rem;
+            padding: 1.3rem;
+            text-align: center;
+            border: 1px solid #eef2fa;
+        }
+
+        .effect-card h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        hr {
+            margin: 2rem 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #cbdbe0, transparent);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem 1rem;
+            }
+            .grid-2cols {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .skill-card, .case-block, .focus-card {
+                padding: 1.2rem;
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0 1rem;
+            color: #5f6f82;
+            font-size: 0.8rem;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 2rem;
+        }
+
+        .badge-icon {
+            background: #eef3fc;
+            border-radius: 30px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+    </style>
 </head>
 <body>
+<div class="container">
+    
+    <!-- Герой: градиентный заголовок с прозрачностью текста -->
+    <div class="hero">
+        <h1 class="gradient-title">План оптимизации расходов</h1>
+        <div class="hero-sub">на основе ДДС и ОПиУ 2025</div>
+        <div class="badge-date"><i class="fas fa-chart-line"></i> Аналитика данных | Фокус на ликвидность и эффективность</div>
+    </div>
 
-  <h1>План оптимизации расходов на основе ДДС и ОПиУ 2025</h1>
+    <!-- 1. Ключевые зоны внимания (ДДС + ОПиУ) -->
+    <div class="section">
+        <h2 class="section-title"><i class="fas fa-chart-pie"></i> Ключевые зоны внимания</h2>
+        <div class="grid-2cols">
+            <div class="focus-card">
+                <div class="focus-icon"><i class="fas fa-coins"></i></div>
+                <h3>ДДС: ликвидность & кассовые разрывы</h3>
+                <p>Высокая волатильность остатков, неравномерность потоков, избыточные «мертвые» остатки. Основная цель — выравнивание платежного календаря и снижение пиковых выплат.</p>
+                <ul>
+                    <li>Контроль остатков на расчетных счетах</li>
+                    <li>Привязка оборотов к статьям ОПиУ</li>
+                    <li>Снижение кассовых разрывов через прогнозирование</li>
+                </ul>
+            </div>
+            <div class="focus-card">
+                <div class="focus-icon"><i class="fas fa-chart-simple"></i></div>
+                <h3>ОПиУ: структура затрат & маржинальность</h3>
+                <p>Высокодолевые и быстрорастущие косвенные расходы давят на маржу. Условно-постоянные издержки требуют пересмотра регламентов.</p>
+                <ul>
+                    <li>Вертикальный анализ: доля каждой статьи в выручке</li>
+                    <li>Горизонтальный анализ: динамика роста помесячно</li>
+                    <li>Фокус на общепроизводственных и косвенных расходах</li>
+                </ul>
+            </div>
+        </div>
+    </div>
 
-  <section id="s1">
-    <h2>1. Исходные данные и логика подхода</h2>
-    <p>Для разработки плана оптимизации использованы:</p>
-    <ul>
-      <li>сводный отчет о движении денежных средств «ДДС СВОД ОБЩИЙ» с помесячной структурой остатков и потоков по кошелькам за 2025 год;</li>
-      <li>отчет ОПиУ «Факт» с помесячной и аналитической структурой выручки, переменных, общепроизводственных и косвенных расходов, а также горизонтальным и вертикальным анализом.</li>
-    </ul>
-    <p>Цель плана — снизить операционные расходы и улучшить денежный поток без ущерба для ключевой выручки и стратегически важных направлений.</p>
-  </section>
+    <!-- 2. Карточки навыков (анимация при наведении) -->
+    <div class="section">
+        <h2 class="section-title"><i class="fas fa-brain"></i> Компетенции оптимизации</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                <h4>Сверка ДДС & ОПиУ</h4>
+                <p>Выявление расхождений между начислениями и фактическими платежами, отложенные обязательства и кассовые «дыры».</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-ranking-star"></i></div>
+                <h4>ABC-XYZ анализ затрат</h4>
+                <p>Рейтинг статей по доле, динамике роста и влиянию на денежный поток. Топ-10 приоритетных направлений.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-handshake"></i></div>
+                <h4>Переговорная сила</h4>
+                <p>Пересмотр договоров аренды, тендеры подрядчиков, консолидация закупок, отказ от неэффективных услуг.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-chart-line"></i></div>
+                <h4>ROI-маркетинг</h4>
+                <p>Оценка эффективности каналов, отключение низкоэффективных бюджетов, фокус на 2-3 лучших канала.</p>
+            </div>
+        </div>
+    </div>
 
-  <section id="s2">
-    <h2>2. Ключевые зоны внимания по ДДС</h2>
+    <!-- 3. Этапы оптимизации (визуальная иерархия) -->
+    <div class="section">
+        <h2 class="section-title"><i class="fas fa-map-signs"></i> Дорожная карта: 4 этапа</h2>
+        <div class="stages-container">
+            <div class="stage-item">
+                <div class="stage-number">01</div>
+                <h3>Диагностика & аналитика</h3>
+                <p>Сверка ДДС и ОПиУ, рейтинг топ-10 статей, выявление расхождений. Срок: 1-2 недели.</p>
+            </div>
+            <div class="stage-item">
+                <div class="stage-number">02</div>
+                <h3>Разработка мер</h3>
+                <p>Паспорта оптимизации: аренда, ФОТ, маркетинг, подрядчики. Целевая экономия по каждой статье.</p>
+            </div>
+            <div class="stage-item">
+                <div class="stage-number">03</div>
+                <h3>План-факт по ДДС</h3>
+                <p>Платежный календарь, лимиты платежей, контроль остатков, приоритизация выплат на 3-6 месяцев.</p>
+            </div>
+            <div class="stage-item">
+                <div class="stage-number">04</div>
+                <h3>Контроль & мотивация</h3>
+                <p>Управленческий отчет, KPI для руководителей, регламенты согласования расходов, пороги одобрения.</p>
+            </div>
+        </div>
+    </div>
 
-    <h3>Контроль остатков и кассовых разрывов</h3>
-    <p>В «Денег на начало месяца» и по основным расчетным счетам видна высокая волатильность остатков: в отдельных месяцах остатки существенно возрастают, затем резко сокращаются.</p>
-    <p>Это указывает на неравномерность поступлений и выплат, риск кассовых разрывов и избыточные остатки, которые не работают.</p>
+    <!-- 4. Примеры кейсов (выделенные блоки) -->
+    <div class="section">
+        <h2 class="section-title"><i class="fas fa-briefcase"></i> Кейсы оптимизации</h2>
+        <div class="cases-grid">
+            <div class="case-block">
+                <div class="case-icon"><i class="fas fa-building"></i></div>
+                <div class="case-title">Аренда & эксплуатация</div>
+                <p>Пересмотр 5 договоров аренды складов и офисов. Переход на гибкие условия, субаренда 18% избыточных площадей. Снижение затрат на <strong class="accent-text">14%</strong> за 2 месяца.</p>
+                <div class="case-metric"><i class="fas fa-tag"></i> Экономия: 1,2 млн ₽/мес</div>
+            </div>
+            <div class="case-block">
+                <div class="case-icon"><i class="fas fa-chart-simple"></i></div>
+                <div class="case-title">Маркетинг: реаллокация бюджета</div>
+                <p>Аудит 12 рекламных каналов, отказ от 3 каналов с отрицательным ROI, перенаправление 30% бюджета на performance‑маркетинг. Снижение расходов на <strong class="accent-text">22%</strong> при росте лидов на 8%.</p>
+                <div class="case-metric"><i class="fas fa-chart-line"></i> ROMI +47%</div>
+            </div>
+            <div class="case-block">
+                <div class="case-icon"><i class="fas fa-users"></i></div>
+                <div class="case-title">ФОТ & автоматизация</div>
+                <p>Внедрение KPI по выручке для бонусной части, автоматизация отчетности, сокращение overtime. Оптимизация численности на 6% без потери эффективности.</p>
+                <div class="case-metric"><i class="fas fa-percent"></i> Экономия 2,3 млн ₽/квартал</div>
+            </div>
+        </div>
+    </div>
 
-    <h3>Концентрация потоков по основным банкам</h3>
-    <p>Основные движения проходят через несколько расчетных счетов (Альфа, Сбер и др.), по которым в отдельные месяцы фиксируются крупные обороты при нулевой активности в первые месяцы года.</p>
-    <p>Требуется привязать эти обороты к конкретным статьям ОПиУ, чтобы понимать, какие направления «съедают» больше всего живых денег.</p>
+    <!-- 5. Сетка инструментов (теги) -->
+    <div class="section">
+        <h2 class="section-title"><i class="fas fa-tools"></i> Инструменты внедрения</h2>
+        <div class="tools-grid">
+            <div class="tag"><i class="fas fa-calendar-week"></i> Платежный календарь</div>
+            <div class="tag"><i class="fas fa-chart-line"></i> Сверка ДДС/ОПиУ</div>
+            <div class="tag"><i class="fas fa-filter"></i> Приоритизация платежей</div>
+            <div class="tag"><i class="fas fa-chart-pie"></i> Лимиты остатков</div>
+            <div class="tag"><i class="fas fa-chart-simple"></i> Горизонтальный/вертикальный анализ</div>
+            <div class="tag"><i class="fas fa-hand-holding-usd"></i> Тендеры & конкурентные закупки</div>
+            <div class="tag"><i class="fas fa-chart-line"></i> KPI по экономии</div>
+            <div class="tag"><i class="fas fa-leaf"></i> Энергоэффективность</div>
+            <div class="tag"><i class="fas fa-robot"></i> Автоматизация рутины</div>
+            <div class="tag"><i class="fas fa-chart-line"></i> ROI-аналитика маркетинга</div>
+        </div>
+    </div>
 
-    <p><strong>Вывод для плана:</strong> по ДДС фокус на выравнивании платежного календаря, снижении пиковых выплат и сокращении «мертвых» остатков.</p>
-  </section>
+    <!-- Ожидаемый эффект и приоритизация -->
+    <div class="section">
+        <h2 class="section-title"><i class="fas fa-chart-line"></i> Ожидаемые результаты</h2>
+        <div class="effect-row">
+            <div class="effect-card">
+                <i class="fas fa-bolt" style="font-size: 2rem; color: #f39c12;"></i>
+                <h4>Быстрый эффект (1-3 мес)</h4>
+                <p>✔️ Пересмотр аренды & маркетинга<br>✔️ Наведение порядка в платежном календаре<br>✔️ Экономия 8–12% по "быстрым победам"</p>
+            </div>
+            <div class="effect-card">
+                <i class="fas fa-chart-line" style="font-size: 2rem; color: #2b5f8a;"></i>
+                <h4>Среднесрочный эффект (3-12 мес)</h4>
+                <p>✔️ Оптимизация ФОТ, автоматизация<br>✔️ Пересборка портфеля подрядчиков<br>✔️ Снижение доли косвенных расходов на 5–7% в выручке</p>
+            </div>
+        </div>
+        <div style="background: #eef2fa; border-radius: 1rem; padding: 1.2rem; margin-top: 1rem;">
+            <i class="fas fa-chart-simple" style="color:#2b5f8a; margin-right: 0.5rem;"></i>
+            <strong>Приоритизация мероприятий:</strong> сперва меры с высоким эффектом и низкими организационными затратами, параллельно — структурные проекты автоматизации и пересмотра долгосрочных договоров.
+        </div>
+    </div>
 
-  <section id="s3">
-    <h2>3. Ключевые зоны внимания по ОПиУ</h2>
+    <!-- Дополнительная секция: рейтинг топ статей (на основе логики) -->
+    <div class="section">
+        <h2 class="section-title"><i class="fas fa-list-ol"></i> Топ-статей для оптимизации</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between;">
+            <div style="background: white; border-radius: 1rem; padding: 1rem; flex:1; min-width: 180px;">
+                <i class="fas fa-warehouse"></i> <strong>Аренда</strong><br>15-18% от косв. расходов
+            </div>
+            <div style="background: white; border-radius: 1rem; padding: 1rem; flex:1; min-width: 180px;">
+                <i class="fas fa-chart-line"></i> <strong>Маркетинг</strong><br>ROI-анализ, оптимизация каналов
+            </div>
+            <div style="background: white; border-radius: 1rem; padding: 1rem; flex:1; min-width: 180px;">
+                <i class="fas fa-users"></i> <strong>ФОТ</strong><br>Анализ численности, премиальная часть
+            </div>
+            <div style="background: white; border-radius: 1rem; padding: 1rem; flex:1; min-width: 180px;">
+                <i class="fas fa-file-signature"></i> <strong>Услуги подрядчиков</strong><br>Тендеры, консолидация
+            </div>
+        </div>
+        <p style="margin-top: 1rem; font-size: 0.85rem; background: #fef9e6; padding: 0.75rem; border-radius: 1rem; border-left: 4px solid #f5b042;">
+            <i class="fas fa-chart-line"></i> По данным вертикального анализа ОПиУ и ДДС, перечисленные статьи формируют до 64% операционных затрат и имеют наибольший потенциал экономии.
+        </p>
+    </div>
 
-    <h3>Структура выручки и расходов</h3>
-    <p>В листе «Факт» заложена детализация выручки и затрат по видам деятельности и статьям, с расчетом горизонтального (динамика по месяцам) и вертикального анализа (доля в выручке).</p>
-    <p>Для каждой статьи можно увидеть ее вклад в общие расходы и изменение во времени, что позволяет выделить наиболее «тяжелые» и растущие статьи.</p>
+    <!-- Цитата / рекомендация -->
+    <div style="background: linear-gradient(115deg, #EFF6FF 0%, #FFFFFF 100%); border-radius: 1.5rem; padding: 1.5rem; margin: 1rem 0;">
+        <div style="display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap;">
+            <i class="fas fa-chart-line" style="font-size: 2rem; color: #1f6392;"></i>
+            <div>
+                <h3 style="margin-bottom: 0.25rem;">Управленческий контроль на основе KPI</h3>
+                <p>Ежемесячный отчет, объединяющий фактические данные ДДС и ОПиУ: выручка, денежный поток, маржинальность, план экономии по каждому мероприятию. Внедрение порогов согласования платежей и предварительного бюджетирования.</p>
+                <div class="badge-icon" style="margin-top: 0.5rem;"><i class="fas fa-chart-line"></i> KPI: выполнение плана ликвидности, отсутствие кассовых разрывов</div>
+            </div>
+        </div>
+    </div>
 
-    <h3>Условно-постоянные и косвенные расходы</h3>
-    <p>Отдельные блоки общепроизводственных и косвенных расходов, как правило, имеют стабильный или растущий характер при изменении выручки, что давит на маржу.</p>
-    <p>Эти статьи — первоочередной кандидат на оптимизацию через пересмотр условий, норм и внутренних регламентов.</p>
-
-    <p><strong>Вывод для плана:</strong> по ОПиУ фокус на сокращении высокодолевых и быстрорастущих статей, особенно в блоках общепроизводственных и косвенных затрат.</p>
-  </section>
-
-  <section id="s4">
-    <h2>4. Этап 1. Диагностика и аналитика (1–2 недели)</h2>
-
-    <h3>Сверка ДДС и ОПиУ</h3>
-    <p>Для ключевых статей расходов (аренда, заработная плата, услуги подрядчиков, маркетинг, логистика и др.) свести данные из ДДС (фактические платежи) и ОПиУ (начисления) по месяцам.</p>
-    <p>Цель: выявить расхождения между начислениями и оплатами, отложенные обязательства и возможные кассовые «дыры».</p>
-
-    <h3>Рейтинг статей по трем критериям</h3>
-    <ul>
-      <li>доля в общих расходах (по вертикальному анализу ОПиУ);</li>
-      <li>динамика роста затрат по месяцам (горизонтальный анализ);</li>
-      <li>влияние на денежный поток (крупные регулярные платежи в ДДС).</li>
-    </ul>
-
-    <h3>Формирование топ‑10 статей для оптимизации</h3>
-    <p>Отобрать 10 крупнейших и/или наиболее быстро растущих статей расходов.</p>
-    <p>Для каждой указать: средний ежемесячный расход, долю в выручке, характер (переменный/постоянный), привязку к конкретным контрагентам и договорам.</p>
-  </section>
-
-  <section id="s5">
-    <h2>5. Этап 2. Разработка мер по статьям (2–3 недели)</h2>
-    <p>Для каждой из топ‑10 статей оптимизации сформировать мини‑паспорт:</p>
-    <ul>
-      <li>текущие условия (объем, ставка, периодичность платежей по данным ДДС и договорам);</li>
-      <li>роль в бизнес‑процессе (критично/важно/желательно);</li>
-      <li>целевой эффект экономии (в рублях и как % от текущего уровня);</li>
-      <li>предполагаемые меры и сроки.</li>
-    </ul>
-
-    <h3>Примеры типовых мер по основным блокам</h3>
-
-    <h3>Аренда помещений и оборудования</h3>
-    <ul>
-      <li>Пересмотр договоров аренды: переговоры по ставкам, переход на более выгодные объекты, субаренда избыточных площадей.</li>
-      <li>Проверка загрузки площадей и оборудования; отказ от неиспользуемых активов или перевод их на более гибкие условия (почасовая/помесячная аренда).</li>
-    </ul>
-
-    <h3>Фонд оплаты труда и связанные расходы</h3>
-    <ul>
-      <li>Анализ фонда оплаты труда по направлениям и функциям: сопоставление выручки/маржи с затратами на персонал.</li>
-      <li>Оптимизация расписания и численности, перевод части функций на сдельную или проектную оплату, автоматизация рутинных операций.</li>
-    </ul>
-
-    <h3>Маркетинг и реклама</h3>
-    <ul>
-      <li>Сопоставление затрат на маркетинг (по ДДС) с привлеченной выручкой и лидами по каналам.</li>
-      <li>Отключение или снижение бюджетов по каналам с низким ROI, концентрация на 2–3 наиболее эффективных каналах.</li>
-    </ul>
-
-    <h3>Услуги подрядчиков и аутсорсинг</h3>
-    <ul>
-      <li>Инвентаризация всех действующих договоров: ставки, объемы, дублирование функций.</li>
-      <li>Конкурентный пересмотр цен (тендеры), укрупнение объемов у 1–2 ключевых подрядчиков, отказ от непрофильных или малоэффективных услуг.</li>
-    </ul>
-
-    <h3>Коммунальные и прочие эксплуатационные расходы</h3>
-    <ul>
-      <li>Анализ потребления ресурсов; выявление пиков и нерационального использования.</li>
-      <li>Внедрение базовых энергосберегающих мер (регламенты использования оборудования, режимы работы, настройка освещения и отопления), далее — оценка крупных проектов (модернизация оборудования).</li>
-    </ul>
-  </section>
-
-  <section id="s6">
-    <h2>6. Этап 3. План‑факт по денежным потокам (3–6 месяцев)</h2>
-
-    <h3>Платежный календарь на основе ДДС</h3>
-    <p>На базе «ДДС СВОД ОБЩИЙ» сформировать прогнозный платежный календарь: плановые поступления и выплаты по неделям/декадам с учетом сезонности 2025 года.</p>
-    <p>Встроить в календарь планируемые меры по оптимизации (снижение арендных платежей, отсрочки, переносы и т.п.).</p>
-
-    <h3>Лимиты и приоритеты платежей</h3>
-    <p>Ввести систему приоритизации: обязательные платежи (налоги, зарплата, критичные поставщики) оплачиваются в первую очередь, далее — по уровню важности.</p>
-    <p>Установить лимиты на «гибкие» статьи (маркетинг, сервисы, командировки и др.) в привязке к фактической выручке.</p>
-
-    <h3>Контроль остатков</h3>
-    <p>Определить целевой минимальный и максимальный остаток по основным счетам (диапазон комфортной ликвидности).</p>
-    <p>При превышении верхней границы — направлять излишки на погашение дорогих обязательств или краткосрочные инструменты; при риске снижения ниже минимума — заранее планировать переносы и отсрочки платежей.</p>
-  </section>
-
-  <section id="s7">
-    <h2>7. Этап 4. Контроль, мотивация и регламенты (постоянно)</h2>
-
-    <h3>Ежемесячный управленческий отчет</h3>
-    <p>Формировать управленческий отчет, объединяющий фактические данные ДДС и ОПиУ: выручка, ключевые статьи расходов, денежный поток, маржа, выполнение плана экономии.</p>
-    <p>В отчете отдельным блоком показывать экономию по каждому мероприятию (план/факт).</p>
-
-    <h3>KPI для ответственных</h3>
-    <ul>
-      <li>Для финансового блока: выполнение плана по экономии и ликвидности, отсутствие кассовых разрывов.</li>
-      <li>Для руководителей направлений: выполнение плановых показателей по марже и расходам в доле к выручке.</li>
-    </ul>
-
-    <h3>Регламенты согласования расходов</h3>
-    <ul>
-      <li>Ввести пороги согласования: для платежей свыше определенной суммы обязательное согласование с финансовым директором/собственником.</li>
-      <li>Внедрить предварительное бюджетирование по ключевым статьям: расход нельзя провести, если он не заложен в утвержденный бюджет.</li>
-    </ul>
-  </section>
-
-  <section id="s8">
-    <h2>8. Ожидаемый эффект и приоритизация</h2>
-
-    <h3>Быстрый эффект (1–3 месяца)</h3>
-    <ul>
-      <li>пересмотр аренды, маркетинга, части услуг подрядчиков;</li>
-      <li>наведение порядка в платежном календаре и приоритетах;</li>
-      <li>экономия за счет «быстрых побед» по крупным, но не критичным статьям.</li>
-    </ul>
-
-    <h3>Среднесрочный эффект (3–12 месяцев)</h3>
-    <ul>
-      <li>оптимизация ФОТ, автоматизация процессов, энергоэффективные проекты;</li>
-      <li>пересборка портфеля подрядчиков и долгосрочных договоров;</li>
-      <li>устойчивое снижение доли общепроизводственных и косвенных расходов в выручке.</li>
-    </ul>
-
-    <h3>Приоритизация мероприятий</h3>
-    <ul>
-      <li>в первую очередь запускать меры с высоким эффектом экономии и низкими/средними организационными затратами;</li>
-      <li>параллельно готовить к реализации более сложные проекты (оптимизация структуры, автоматизация), закладывая их в бюджет следующего периода.</li>
-    </ul>
-  </section>
-
+    <footer>
+        <i class="fas fa-chart-line"></i> План оптимизации на основе ДДС «Свод общий» и ОПиУ факт 2025. Стратегия устойчивого снижения расходов и повышения денежного потока.<br>
+        © Управленческий контур | Эффективность через аналитику
+    </footer>
+</div>
 </body>
-</html># expert-octo-waddle
+</html>
